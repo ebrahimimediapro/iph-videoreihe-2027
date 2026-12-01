@@ -2,6 +2,9 @@
 
 All changes to the plan and handbook. Please send change requests to Saeid.
 
+## 2026-12-01 – Consent form fix
+- Website: fill-in lines (name, place/date, signature) are shown as continuous lines again
+
 ## 2026-12-01 – Website on GitHub Pages, new design
 - Website public at https://ebrahimimediapro.github.io/iph-videoreihe-2027/ (file: `docs/index.html`)
 - Contents on the left, minimal design
