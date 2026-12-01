@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPH-Videoreihe 2027 Handbuch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a quiet reference handbook, scanned by colleagues
+   IDEA a well-set printed manual: contents in the left margin, one calm reading column
+   PICTURE the 2027 strip on the home page: twelve months, six episodes as hairline blocks
+   COLOUR white paper, near-black ink, grey rules, one deep teal accent for the current item
+   TYPE Inter throughout, weight and size carry the hierarchy
+   LAYOUT top bar; contents left (sticky), text right in 720px measure; contents in a drawer on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16181d,#e8e9eb);--mute:light-dark(#6b7078,#9aa0a8);--line:light-dark(#e7e8ea,#2a2d31);--soft:light-dark(#f6f7f8,#1a1c1f);--acc:light-dark(#0f6e6a,#4fc1b9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[lang=de] .en,html[lang=en] .de{display:none !important}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 max(2.5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:15px;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.lang{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:7px}
+.lang button,.menu{font:500 13px Inter,sans-serif;color:var(--mute);background:none;border:0;padding:0 10px;min-height:30px;border-radius:5px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.menu{display:none;order:-1;margin-right:4px;border:1px solid var(--line);color:var(--ink);min-height:34px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+main{padding:0 max(4vw,20px) 80px}
+aside{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-y:auto;border-right:1px solid var(--line);padding:24px 16px 48px 12px;scrollbar-width:thin}
+aside h3{font-size:12px;color:var(--mute);font-weight:500;letter-spacing:0;margin:22px 0 4px 10px}
+.sl{display:block;padding:5px 10px;border-radius:6px;text-decoration:none;font-size:14px;line-height:1.4;color:var(--mute)}
+.sl:hover{color:var(--ink);background:var(--soft)}
+.sl.on{color:var(--ink);background:var(--soft);font-weight:500}
+.sl.home{color:var(--ink);font-weight:500}
+.et summary{display:flex;gap:8px;align-items:baseline;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:14px;line-height:1.4;color:var(--mute);list-style:none}
+.et summary::-webkit-details-marker{display:none}
+.et summary::after{content:"";margin-left:auto;flex:none;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);align-self:center;transition:transform .15s}
+.et[open] summary::after{transform:rotate(45deg)}
+.et summary:hover{color:var(--ink);background:var(--soft)}
+.et[open] summary{color:var(--ink)}
+.et summary b{font-weight:600;flex:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.et summary span{overflow-wrap:anywhere;hyphens:auto}
+.sl.sub{margin-left:18px;padding-left:12px;border-left:1px solid var(--line);border-radius:0 6px 6px 0;font-size:13.5px}
+.sl.sub.on{border-left-color:var(--acc)}
+.page{padding-top:44px;max-width:760px}
+.kick{color:var(--mute);font-size:13px;margin:0 0 8px;font-weight:500}
+.page h1{font-size:clamp(28px,3.4vw,38px);margin:0 0 20px;hyphens:auto;overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:20px;margin:0 0 28px;border-bottom:1px solid var(--line)}
+.tabs a{text-decoration:none;font-size:14px;color:var(--mute);padding:0 0 10px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.page h2{font-size:20px;margin:36px 0 10px}
+.page h3{font-size:17px}
+.page p,.page li{max-width:68ch;overflow-wrap:anywhere}
+.page li{margin:3px 0}
+blockquote{margin:18px 0;padding:2px 0 2px 18px;border-left:2px solid var(--acc);font-size:17px;color:var(--ink)}
+blockquote p{margin:0}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 12px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+tr:last-child td{border-bottom:0}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:8px}
+pre code{background:none;padding:0;font-size:13px;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+.pn a{text-decoration:none;color:var(--mute)}
+.pn a:hover{color:var(--ink)}
+/* home */
+.cover{padding:8px 0 8px}
+.cover h1{font-size:clamp(30px,3.8vw,42px);margin:0 0 12px;max-width:none}
+.ask{font-size:17px;color:var(--mute);max-width:60ch;margin:0 0 6px}
+.meta{color:var(--mute);font-size:13px;margin:0 0 32px}
+.tl{border-top:1px solid var(--line);padding-top:12px}
+.mon,.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.mon span{font-size:12px;color:var(--mute);padding-bottom:8px}
+.ep{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:12px;border-radius:8px;background:var(--soft);text-decoration:none;border:1px solid transparent;transition:border-color .15s}
+.ep:hover,.ep:focus-visible{border-color:var(--line)}
+.ep b{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.ep span{font-size:14px;line-height:1.35;font-weight:500;overflow-wrap:anywhere;hyphens:auto}
+.ep em{font-style:normal;font-size:12px;color:var(--mute);margin-top:auto;display:none}
+.ep.now{background:var(--acc);color:#fff}
+.ep.now b,.ep.now em{color:rgb(255 255 255/.8)}
+.legend{font-size:13px;color:var(--mute);margin:12px 0 0}
+.legend i{display:inline-block;width:8px;height:8px;background:var(--acc);border-radius:50%;margin-right:8px;vertical-align:1px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:48px 0 8px;padding-top:28px;border-top:1px solid var(--line)}
+.keys h2{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 10px}
+.keys p,.keys li{font-size:15px}
+.keys ul{margin:0;padding-left:18px}
+.big{font-size:20px;line-height:1.35;font-weight:500;margin:0 0 8px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.go a{text-decoration:none;font-size:14px;padding:8px 14px;border-radius:7px;border:1px solid var(--line)}
+.go a:hover{background:var(--soft)}
+.go a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.ep,.et summary::after{transition:none}}
+@media(max-width:1100px){.keys{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.menu{display:block}aside{display:none;position:fixed;top:56px;left:0;bottom:0;width:min(300px,86vw);max-height:none;background:var(--bg);z-index:15;box-shadow:8px 0 24px rgb(0 0 0/.12)}body.open aside{display:block}}
+@media(max-width:760px){.mon{display:none}.bars{grid-template-columns:repeat(2,minmax(0,1fr))}.bars .ep{grid-column:auto !important;min-height:84px}.ep em{display:block}}
+@media(max-width:600px){table{font-size:13px}.page{padding-top:28px}}
+</style></head><body>
+<header class="bar">
+<a class="brand" href="#home"><span class="de">IPH-Videoreihe 2027</span><span class="en">IPH Video Series 2027</span></a>
+<div class="lang" role="group" aria-label="Sprache / Language"><button id="b-de" aria-pressed="true">DE</button><button id="b-en" aria-pressed="false">EN</button></div>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="toc"><span class="de">Inhalt</span><span class="en">Contents</span></button>
+</header>
+<div class="shell">
+<aside id="toc" aria-label="Inhalt / Contents">{{SIDE}}</aside>
+<main>
+<section class="page" id="home" style="max-width:none">
+<div class="cover">
+<h1><span class="de">Videoreihe 2027 – Handbuch</span><span class="en">Video Series 2027 – Handbook</span></h1>
+<p class="ask"><span class="de">Statt eines großen Imagefilms: alle zwei Monate ein Kurzfilm über einen Bereich des IPH, dazu Clips für LinkedIn. Die sechste Folge wird der Imagefilm.</span><span class="en">Instead of one big image film: a short film about one area of IPH every two months, plus clips for LinkedIn. The sixth episode becomes the image film.</span></p>
+<p class="meta"><span class="de">Verantwortlich: Saeid Ebrahimi · Stand Dezember 2026 · Entwurf zur Abstimmung</span><span class="en">Owner: Saeid Ebrahimi · December 2026 · Draft for review</span></p>
+{{TL}}
+<p class="legend"><i></i><span class="de">Nächste Folge in Vorbereitung. Ein Klick auf einen Block öffnet die Folge.</span><span class="en">Next episode in preparation. Click a block to open the episode.</span></p>
+</div>
+<div class="keys">
+<div><h2><span class="de">Kernbotschaft</span><span class="en">Key message</span></h2><p class="big"><span class="de">„Wir machen Forschung für den Mittelstand nutzbar.“</span><span class="en">“We make research usable for SMEs.”</span></p><p><span class="de">Arbeitstitel, finale Formulierung mit PR.</span><span class="en">Working title; final wording with PR.</span></p></div>
+<div><h2><span class="de">So funktioniert es</span><span class="en">How it works</span></h2><ul class="de"><li>Pro Folge 8 Wochen, 2–3 Min. Film</li><li>3–4 Clips pro Folge → monatlich Content</li><li>Pro Folge nur ein 15-Min.-Gespräch mit der Ansprechperson</li><li>Freigabe schriftlich mit Frist</li></ul><ul class="en"><li>8 weeks per episode, 2–3 min film</li><li>3–4 clips per episode → content every month</li><li>Only one 15-min call per episode with the contact</li><li>Approval in writing with a deadline</li></ul></div>
+<div><h2><span class="de">Als Nächstes</span><span class="en">Up next</span></h2><p class="de"><b>E01 Produktionsautomatisierung:</b> Kick-off mit Dr.-Ing. Benjamin Küster im Dezember, Dreh in der 2. Januarhälfte, Veröffentlichung Ende Februar.</p><p class="en"><b>E01 Production automation:</b> kick-off with Dr.-Ing. Benjamin Küster in December, shoot in the second half of January, release at the end of February.</p></div>
+</div>
+<div class="go"><a class="pri" href="#idee"><span class="de">Die Idee lesen</span><span class="en">Read the idea</span></a><a href="#zeitplan"><span class="de">Zeitplan 2027</span><span class="en">Schedule 2027</span></a><a href="#e01-konzept"><span class="de">Folge E01</span><span class="en">Episode E01</span></a><a href="#fragen"><span class="de">Ich werde interviewt</span><span class="en">I'm being interviewed</span></a></div>
+<p class="meta" style="margin-top:28px"><span class="de">Änderungswünsche bitte an Saeid – er pflegt sie hier ein.</span><span class="en">Please send change requests to Saeid – he adds them here.</span></p>
+</section>
+{{PAGES}}
+</main>
+
+</div>
+<script>
+{
+const ids=["home"].concat({{IDS}});
+const root=document.documentElement,body=document.body,menu=document.getElementById('menu');
+const setLang=l=>{root.lang=l;document.getElementById('b-de').setAttribute('aria-pressed',l==='de');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');document.title=l==='de'?'IPH-Videoreihe 2027 Handbuch':'IPH Video Series 2027 Handbook';try{localStorage.setItem('lang',l)}catch(e){}};
+let saved='de';try{saved=localStorage.getItem('lang')||'de'}catch(e){}
+setLang(saved==='en'?'en':'de');
+document.getElementById('b-de').addEventListener('click',()=>setLang('de'));
+document.getElementById('b-en').addEventListener('click',()=>setLang('en'));
+const show=()=>{let id=location.hash.slice(1);if(!ids.includes(id))id='home';
+for(const s of document.querySelectorAll('.page'))s.hidden=s.id!==id;
+for(const a of document.querySelectorAll('aside a'))a.classList.toggle('on',a.getAttribute('href')==='#'+id);
+const ep=id.match(/^e0\d/);for(const d of document.querySelectorAll('.et'))if(ep&&d.dataset.ep===ep[0])d.open=true;
+body.classList.remove('open');menu.setAttribute('aria-expanded','false');window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+menu.addEventListener('click',()=>{const o=body.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+}
+</script>
+</body></html>
