@@ -11,7 +11,7 @@
 ## Handbook website
 
 - Online (claude.ai): https://claude.ai/artifact/SyXxfAb2jmJcYF7aPN3p41
-- File in the repository: [`website/index.html`](../website/index.html) – bilingual (DE/EN), download and open in a browser
+- Website (GitHub Pages): https://ebrahimimediapro.github.io/iph-videoreihe-2027/ – bilingual (DE/EN)
 
 ## The idea in three sentences
 
