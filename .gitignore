@@ -1,0 +1,9 @@
+# Keine Videodateien und großen Medien ins Repository
+*.mp4
+*.mov
+*.mxf
+*.braw
+*.wav
+*.prproj
+*.drp
+.DS_Store
