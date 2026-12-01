@@ -2,95 +2,103 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IPH-Videoreihe 2027 Handbuch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a production handbook colleagues scan for their part
-   IDEA a film production bible: a cover sheet, then one page per item, contents on the right
-   PICTURE the 2027 strip on the home page: twelve months, six episode blocks
-   COLOUR white reading ground, ice cover band, ink text, hot pink marks the next episode and the current page
-   TYPE Space Grotesk headings + Inter text
-   LAYOUT top bar with language switch; reading column left, sticky contents right; on phones contents open from a button */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0b3342);--ink:light-dark(#06222e,#e6f4f8);--mute:light-dark(#3d5a66,#a9c6d0);--line:light-dark(#c9dde4,#1e4a5a);--pink:#ff2e7e;--soft:light-dark(#f2f8fa,#0a2d3b)}
+/* VOICE work: a quiet reference handbook, scanned by colleagues
+   IDEA a well-set printed manual: contents in the left margin, one calm reading column
+   PICTURE the 2027 strip on the home page: twelve months, six episodes as hairline blocks
+   COLOUR white paper, near-black ink, grey rules, one deep teal accent for the current item
+   TYPE Inter throughout, weight and size carry the hierarchy
+   LAYOUT top bar; contents left (sticky), text right in 720px measure; contents in a drawer on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16181d,#e8e9eb);--mute:light-dark(#6b7078,#9aa0a8);--line:light-dark(#e7e8ea,#2a2d31);--soft:light-dark(#f6f7f8,#1a1c1f);--acc:light-dark(#0f6e6a,#4fc1b9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html[lang=de] .en,html[lang=en] .de{display:none !important}
 a{color:inherit}
-h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(3vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
-.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}
-.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang button,.menu{font:600 14px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:0 14px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.menu{display:none;border:1px solid var(--line);border-radius:8px}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;max-width:1320px;margin:0 auto}
-main{padding:0 max(4vw,16px) 64px}
-aside{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow-y:auto;border-left:1px solid var(--line);padding:20px 18px 40px}
-aside h3{font-size:13px;color:var(--mute);font-family:Inter,sans-serif;letter-spacing:0;margin:20px 0 6px;font-weight:600}
-.sl{display:block;padding:7px 10px;border-radius:6px;text-decoration:none;font-size:15px;line-height:1.3}
-.sl:hover{background:var(--soft)}
-.sl.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--pink);font-weight:600}
-.sl.home{font-weight:600}
-.et summary{display:flex;gap:8px;align-items:baseline;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.3;list-style:none}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 max(2.5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:15px;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.lang{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:7px}
+.lang button,.menu{font:500 13px Inter,sans-serif;color:var(--mute);background:none;border:0;padding:0 10px;min-height:30px;border-radius:5px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.menu{display:none;order:-1;margin-right:4px;border:1px solid var(--line);color:var(--ink);min-height:34px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+main{padding:0 max(4vw,20px) 80px}
+aside{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 56px);overflow-y:auto;border-right:1px solid var(--line);padding:24px 16px 48px 12px;scrollbar-width:thin}
+aside h3{font-size:12px;color:var(--mute);font-weight:500;letter-spacing:0;margin:22px 0 4px 10px}
+.sl{display:block;padding:5px 10px;border-radius:6px;text-decoration:none;font-size:14px;line-height:1.4;color:var(--mute)}
+.sl:hover{color:var(--ink);background:var(--soft)}
+.sl.on{color:var(--ink);background:var(--soft);font-weight:500}
+.sl.home{color:var(--ink);font-weight:500}
+.et summary{display:flex;gap:8px;align-items:baseline;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:14px;line-height:1.4;color:var(--mute);list-style:none}
 .et summary::-webkit-details-marker{display:none}
-.et summary::before{content:"▸";font-size:11px;color:var(--mute);transition:transform .15s}
-.et[open] summary::before{transform:rotate(90deg)}
-.et summary:hover{background:var(--soft)}
-.et summary b{font-family:"Space Grotesk",sans-serif;flex:none}
-.et summary::before{flex:none}
-.sl.sub{padding-left:34px;font-size:14px}
-.page{padding-top:32px;max-width:860px}
-.kick{color:var(--mute);font-size:14px;margin:0 0 6px;font-weight:600}
-.page h1{font-size:clamp(28px,4vw,44px);margin:0 0 18px;hyphens:auto;overflow-wrap:anywhere}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.tabs a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
-.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.page h2{font-size:22px;margin:30px 0 10px}
-.page p,.page li{max-width:70ch;overflow-wrap:anywhere}
-blockquote{margin:16px 0;padding:12px 18px;background:var(--soft);border-left:4px solid var(--pink);border-radius:0 6px 6px 0;font-size:17px}
+.et summary::after{content:"";margin-left:auto;flex:none;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);align-self:center;transition:transform .15s}
+.et[open] summary::after{transform:rotate(45deg)}
+.et summary:hover{color:var(--ink);background:var(--soft)}
+.et[open] summary{color:var(--ink)}
+.et summary b{font-weight:600;flex:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.et summary span{overflow-wrap:anywhere;hyphens:auto}
+.sl.sub{margin-left:18px;padding-left:12px;border-left:1px solid var(--line);border-radius:0 6px 6px 0;font-size:13.5px}
+.sl.sub.on{border-left-color:var(--acc)}
+.page{padding-top:44px;max-width:760px}
+.kick{color:var(--mute);font-size:13px;margin:0 0 8px;font-weight:500}
+.page h1{font-size:clamp(28px,3.4vw,38px);margin:0 0 20px;hyphens:auto;overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:20px;margin:0 0 28px;border-bottom:1px solid var(--line)}
+.tabs a{text-decoration:none;font-size:14px;color:var(--mute);padding:0 0 10px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.page h2{font-size:20px;margin:36px 0 10px}
+.page h3{font-size:17px}
+.page p,.page li{max-width:68ch;overflow-wrap:anywhere}
+.page li{margin:3px 0}
+blockquote{margin:18px 0;padding:2px 0 2px 18px;border-left:2px solid var(--acc);font-size:17px;color:var(--ink)}
 blockquote p{margin:0}
-.scroll{overflow-x:auto;margin:12px 0}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
-td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
-code{font-size:14px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-pre{overflow-x:auto;background:var(--soft);padding:14px;border-radius:8px;font-size:14px}
-pre code{background:none;padding:0}
-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-.pn{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
-.pn a{text-decoration:none;font-weight:600}
-.pn a:hover{color:var(--pink)}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 12px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+tr:last-child td{border-bottom:0}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:8px}
+pre code{background:none;padding:0;font-size:13px;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}
+.pn a{text-decoration:none;color:var(--mute)}
+.pn a:hover{color:var(--ink)}
 /* home */
-.cover{background:var(--ice);margin:0 calc(-1*max(4vw,16px));padding:clamp(28px,4vw,52px) max(4vw,16px) 28px}
-.cover h1{font-size:clamp(32px,4.4vw,50px);margin:0 0 12px;max-width:none}
-.ask{font-size:clamp(17px,1.5vw,19px);max-width:60ch;margin:0 0 6px}
-.meta{color:var(--mute);font-size:14px;margin:0 0 24px}
-.tl{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
-.mon,.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
-.mon span{font-size:13px;color:var(--mute);text-align:center;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.bars{margin-top:10px}
-.ep{display:flex;flex-direction:column;gap:2px;min-height:92px;padding:10px 12px;border-radius:6px;background:var(--c);color:#fff;text-decoration:none;transition:transform .15s}
-.ep:hover,.ep:focus-visible{transform:translateY(-2px)}
-.ep b{font-family:"Space Grotesk",sans-serif;font-size:21px}
-.ep span{font-size:14px;line-height:1.3;overflow-wrap:anywhere;hyphens:auto}
-.ep em{font-style:normal;font-size:13px;opacity:.85;margin-top:auto;display:none}
-.legend{font-size:13px;color:var(--mute);margin:10px 0 0}
-.legend i{display:inline-block;width:10px;height:10px;background:var(--pink);border-radius:2px;margin-right:6px}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:32px 0 8px}
-.keys h2{font-size:19px;margin:0 0 8px}
+.cover{padding:8px 0 8px}
+.cover h1{font-size:clamp(30px,3.8vw,42px);margin:0 0 12px;max-width:none}
+.ask{font-size:17px;color:var(--mute);max-width:60ch;margin:0 0 6px}
+.meta{color:var(--mute);font-size:13px;margin:0 0 32px}
+.tl{border-top:1px solid var(--line);padding-top:12px}
+.mon,.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.mon span{font-size:12px;color:var(--mute);padding-bottom:8px}
+.ep{display:flex;flex-direction:column;gap:4px;min-height:96px;padding:12px;border-radius:8px;background:var(--soft);text-decoration:none;border:1px solid transparent;transition:border-color .15s}
+.ep:hover,.ep:focus-visible{border-color:var(--line)}
+.ep b{font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.ep span{font-size:14px;line-height:1.35;font-weight:500;overflow-wrap:anywhere;hyphens:auto}
+.ep em{font-style:normal;font-size:12px;color:var(--mute);margin-top:auto;display:none}
+.ep.now{background:var(--acc);color:#fff}
+.ep.now b,.ep.now em{color:rgb(255 255 255/.8)}
+.legend{font-size:13px;color:var(--mute);margin:12px 0 0}
+.legend i{display:inline-block;width:8px;height:8px;background:var(--acc);border-radius:50%;margin-right:8px;vertical-align:1px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:48px 0 8px;padding-top:28px;border-top:1px solid var(--line)}
+.keys h2{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 10px}
 .keys p,.keys li{font-size:15px}
 .keys ul{margin:0;padding-left:18px}
-.big{font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.25;margin:0}
-.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.go a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:8px;border:1px solid var(--line)}
+.big{font-size:20px;line-height:1.35;font-weight:500;margin:0 0 8px}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.go a{text-decoration:none;font-size:14px;padding:8px 14px;border-radius:7px;border:1px solid var(--line)}
+.go a:hover{background:var(--soft)}
 .go a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media(prefers-reduced-motion:reduce){.ep,.et summary::before{transition:none}}
-@media(max-width:1000px){.keys{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.menu{display:block}aside{display:none;position:fixed;top:61px;right:0;bottom:0;width:min(320px,88vw);max-height:none;background:var(--bg);z-index:15;box-shadow:-8px 0 24px rgb(0 0 0/.18)}body.open aside{display:block}}
+@media(prefers-reduced-motion:reduce){.ep,.et summary::after{transition:none}}
+@media(max-width:1100px){.keys{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.menu{display:block}aside{display:none;position:fixed;top:56px;left:0;bottom:0;width:min(300px,86vw);max-height:none;background:var(--bg);z-index:15;box-shadow:8px 0 24px rgb(0 0 0/.12)}body.open aside{display:block}}
 @media(max-width:760px){.mon{display:none}.bars{grid-template-columns:repeat(2,minmax(0,1fr))}.bars .ep{grid-column:auto !important;min-height:84px}.ep em{display:block}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.brand{font-size:16px}}
+@media(max-width:600px){table{font-size:13px}.page{padding-top:28px}}
 </style></head><body>
 <header class="bar">
 <a class="brand" href="#home"><span class="de">IPH-Videoreihe 2027</span><span class="en">IPH Video Series 2027</span></a>
@@ -98,13 +106,14 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <button class="menu" id="menu" aria-expanded="false" aria-controls="toc"><span class="de">Inhalt</span><span class="en">Contents</span></button>
 </header>
 <div class="shell">
+<aside id="toc" aria-label="Inhalt / Contents"><a class="sl home" href="#home"><span class="de">Startseite</span><span class="en">Home</span></a><h3><span class="de">Überblick</span><span class="en">Overview</span></h3><a class="sl" href="#idee"><span class="de">Die Idee</span><span class="en">The idea</span></a><h3><span class="de">Strategie</span><span class="en">Strategy</span></h3><a class="sl" href="#ziel"><span class="de">Ziel und Botschaft</span><span class="en">Goal and message</span></a><a class="sl" href="#format"><span class="de">Formatvorlage</span><span class="en">Format template</span></a><a class="sl" href="#zeitplan"><span class="de">Zeitplan 2027</span><span class="en">Schedule 2027</span></a><a class="sl" href="#prozess"><span class="de">Produktionsprozess</span><span class="en">Production process</span></a><h3><span class="de">Recherche</span><span class="en">Research</span></h3><a class="sl" href="#staerken"><span class="de">Stärken des IPH</span><span class="en">IPH strengths</span></a><a class="sl" href="#personen"><span class="de">Personen</span><span class="en">People</span></a><a class="sl" href="#vergleich"><span class="de">Vergleichsinstitute</span><span class="en">Comparable institutes</span></a><a class="sl" href="#referenz"><span class="de">Referenzvideos</span><span class="en">Reference videos</span></a><h3><span class="de">Folgen</span><span class="en">Episodes</span></h3><details class="et" data-ep="e01"><summary><b>E01</b><span class="de">Produktionsautomatisierung</span><span class="en">Production automation</span></summary><a class="sl sub" href="#e01-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e01-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e01-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e01-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e02"><summary><b>E02</b><span class="de">KI &amp; Recht</span><span class="en">AI &amp; law</span></summary><a class="sl sub" href="#e02-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e02-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e02-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e02-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e03"><summary><b>E03</b><span class="de">Logistik &amp; Fabrikplanung</span><span class="en">Logistics &amp; factory planning</span></summary><a class="sl sub" href="#e03-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e03-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e03-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e03-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e04"><summary><b>E04</b><span class="de">Prozesstechnik &amp; innovative Fertigungsverfahren</span><span class="en">Process technology &amp; innovative manufacturing</span></summary><a class="sl sub" href="#e04-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e04-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e04-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e04-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e05"><summary><b>E05</b><span class="de">Menschen &amp; Kultur</span><span class="en">People &amp; culture</span></summary><a class="sl sub" href="#e05-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e05-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e05-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e05-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e06"><summary><b>E06</b><span class="de">IPH &amp; Industrie</span><span class="en">IPH &amp; industry</span></summary><a class="sl sub" href="#e06-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e06-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e06-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e06-status"><span class="de">Status</span><span class="en">Status</span></a></details><h3><span class="de">Vorlagen</span><span class="en">Templates</span></h3><a class="sl" href="#fragen"><span class="de">Basisfragen</span><span class="en">Core questions</span></a><a class="sl" href="#anfrage-abteilung"><span class="de">Anfrage an Abteilung</span><span class="en">Request to department</span></a><a class="sl" href="#anfrage-interview"><span class="de">Anfrage an Interviewte</span><span class="en">Request to interviewee</span></a><a class="sl" href="#anfrage-partner"><span class="de">Anfrage an Industriepartner</span><span class="en">Request to industry partner</span></a><a class="sl" href="#freigabe"><span class="de">Freigabe-Mail</span><span class="en">Approval email</span></a><a class="sl" href="#einverstaendnis"><span class="de">Einverständniserklärung</span><span class="en">Consent form</span></a><a class="sl" href="#checkliste"><span class="de">Checkliste Drehtag</span><span class="en">Shoot day checklist</span></a><h3><span class="de">Quellen</span><span class="en">Sources</span></h3><a class="sl" href="#quellen"><span class="de">Quellen</span><span class="en">Sources</span></a><a class="sl" href="#aenderungen"><span class="de">Änderungen</span><span class="en">Changes</span></a></aside>
 <main>
-<section class="page" id="home" style="max-width:none;padding-top:0">
+<section class="page" id="home" style="max-width:none">
 <div class="cover">
 <h1><span class="de">Videoreihe 2027 – Handbuch</span><span class="en">Video Series 2027 – Handbook</span></h1>
 <p class="ask"><span class="de">Statt eines großen Imagefilms: alle zwei Monate ein Kurzfilm über einen Bereich des IPH, dazu Clips für LinkedIn. Die sechste Folge wird der Imagefilm.</span><span class="en">Instead of one big image film: a short film about one area of IPH every two months, plus clips for LinkedIn. The sixth episode becomes the image film.</span></p>
 <p class="meta"><span class="de">Verantwortlich: Saeid Ebrahimi · Stand Dezember 2026 · Entwurf zur Abstimmung</span><span class="en">Owner: Saeid Ebrahimi · December 2026 · Draft for review</span></p>
-<div class="tl"><div class="mon"><span><span class="de">Jan</span><span class="en">Jan</span></span><span><span class="de">Feb</span><span class="en">Feb</span></span><span><span class="de">Mär</span><span class="en">Mar</span></span><span><span class="de">Apr</span><span class="en">Apr</span></span><span><span class="de">Mai</span><span class="en">May</span></span><span><span class="de">Jun</span><span class="en">Jun</span></span><span><span class="de">Jul</span><span class="en">Jul</span></span><span><span class="de">Aug</span><span class="en">Aug</span></span><span><span class="de">Sep</span><span class="en">Sep</span></span><span><span class="de">Okt</span><span class="en">Oct</span></span><span><span class="de">Nov</span><span class="en">Nov</span></span><span><span class="de">Dez</span><span class="en">Dec</span></span></div><div class="bars"><a class="ep" href="#e01-konzept" style="--c:#ff2e7e;grid-column:1/span 2"><b>E01</b><span><span class="de">Produktionsautomatisierung</span><span class="en">Production automation</span></span><em><span class="de">Jan–Feb</span><span class="en">Jan–Feb</span></em></a><a class="ep" href="#e02-konzept" style="--c:#0b5d7a;grid-column:3/span 2"><b>E02</b><span><span class="de">KI &amp; Recht</span><span class="en">AI &amp; law</span></span><em><span class="de">Mär–Apr</span><span class="en">Mar–Apr</span></em></a><a class="ep" href="#e03-konzept" style="--c:#127a99;grid-column:5/span 2"><b>E03</b><span><span class="de">Logistik &amp; Fabrikplanung</span><span class="en">Logistics &amp; factory planning</span></span><em><span class="de">Mai–Jun</span><span class="en">May–Jun</span></em></a><a class="ep" href="#e04-konzept" style="--c:#0b5d7a;grid-column:7/span 2"><b>E04</b><span><span class="de">Prozesstechnik &amp; innovative Fertigungsverfahren</span><span class="en">Process technology &amp; innovative manufacturing</span></span><em><span class="de">Jul–Aug</span><span class="en">Jul–Aug</span></em></a><a class="ep" href="#e05-konzept" style="--c:#127a99;grid-column:9/span 2"><b>E05</b><span><span class="de">Menschen &amp; Kultur</span><span class="en">People &amp; culture</span></span><em><span class="de">Sep–Okt</span><span class="en">Sep–Oct</span></em></a><a class="ep" href="#e06-konzept" style="--c:#06222e;grid-column:11/span 2"><b>E06</b><span><span class="de">IPH &amp; Industrie</span><span class="en">IPH &amp; industry</span></span><em><span class="de">Nov–Dez</span><span class="en">Nov–Dec</span></em></a></div></div>
+<div class="tl"><div class="mon"><span><span class="de">Jan</span><span class="en">Jan</span></span><span><span class="de">Feb</span><span class="en">Feb</span></span><span><span class="de">Mär</span><span class="en">Mar</span></span><span><span class="de">Apr</span><span class="en">Apr</span></span><span><span class="de">Mai</span><span class="en">May</span></span><span><span class="de">Jun</span><span class="en">Jun</span></span><span><span class="de">Jul</span><span class="en">Jul</span></span><span><span class="de">Aug</span><span class="en">Aug</span></span><span><span class="de">Sep</span><span class="en">Sep</span></span><span><span class="de">Okt</span><span class="en">Oct</span></span><span><span class="de">Nov</span><span class="en">Nov</span></span><span><span class="de">Dez</span><span class="en">Dec</span></span></div><div class="bars"><a class="ep now" href="#e01-konzept" style="grid-column:1/span 2"><b>E01</b><span><span class="de">Produktionsautomatisierung</span><span class="en">Production automation</span></span><em><span class="de">Jan–Feb</span><span class="en">Jan–Feb</span></em></a><a class="ep" href="#e02-konzept" style="grid-column:3/span 2"><b>E02</b><span><span class="de">KI &amp; Recht</span><span class="en">AI &amp; law</span></span><em><span class="de">Mär–Apr</span><span class="en">Mar–Apr</span></em></a><a class="ep" href="#e03-konzept" style="grid-column:5/span 2"><b>E03</b><span><span class="de">Logistik &amp; Fabrikplanung</span><span class="en">Logistics &amp; factory planning</span></span><em><span class="de">Mai–Jun</span><span class="en">May–Jun</span></em></a><a class="ep" href="#e04-konzept" style="grid-column:7/span 2"><b>E04</b><span><span class="de">Prozesstechnik &amp; innovative Fertigungsverfahren</span><span class="en">Process technology &amp; innovative manufacturing</span></span><em><span class="de">Jul–Aug</span><span class="en">Jul–Aug</span></em></a><a class="ep" href="#e05-konzept" style="grid-column:9/span 2"><b>E05</b><span><span class="de">Menschen &amp; Kultur</span><span class="en">People &amp; culture</span></span><em><span class="de">Sep–Okt</span><span class="en">Sep–Oct</span></em></a><a class="ep" href="#e06-konzept" style="grid-column:11/span 2"><b>E06</b><span><span class="de">IPH &amp; Industrie</span><span class="en">IPH &amp; industry</span></span><em><span class="de">Nov–Dez</span><span class="en">Nov–Dec</span></em></a></div></div>
 <p class="legend"><i></i><span class="de">Nächste Folge in Vorbereitung. Ein Klick auf einen Block öffnet die Folge.</span><span class="en">Next episode in preparation. Click a block to open the episode.</span></p>
 </div>
 <div class="keys">
@@ -116,6 +125,12 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 <p class="meta" style="margin-top:28px"><span class="de">Änderungswünsche bitte an Saeid – er pflegt sie hier ein.</span><span class="en">Please send change requests to Saeid – he adds them here.</span></p>
 </section>
 <section class="page" id="idee" hidden><p class="kick"><span class="de">Überblick</span><span class="en">Overview</span></p><h1><span class="de">Die Idee</span><span class="en">The idea</span></h1><div class="de">
+<h2>Handbuch als Website</h2>
+<ul>
+<li>Online (claude.ai): https://claude.ai/artifact/SyXxfAb2jmJcYF7aPN3p41</li>
+<li>Website (GitHub Pages): https://ebrahimimediapro.github.io/iph-videoreihe-2027/ – zweisprachig (DE/EN)</li>
+<li>English version of all files: <a href="#idee"><code>en/</code></a></li>
+</ul>
 <h2>Die Idee in drei Sätzen</h2>
 <p>Statt <strong>eines großen Imagefilms</strong>, an dem ein Jahr lang ohne sichtbares Ergebnis gearbeitet wird, produzieren wir <strong>alle zwei Monate einen Kurzfilm (2–3 Min.) über einen Bereich des IPH</strong>. Jede Folge liefert zusätzlich 3–4 Social-Media-Clips, sodass das IPH <strong>monatlich</strong> sichtbar ist. Die sechste Folge ist der <strong>übergreifende Imagefilm</strong>, der weitgehend aus dem Material der Folgen 1–5 entsteht.</p>
 <h2>Warum dieser Ansatz?</h2>
@@ -201,6 +216,11 @@ hr{border:0;border-top:1px solid var(--line);margin:24px 0}
 </table></div>
 <p>Details: <a href="#zeitplan"><code>01-strategie/zeitplan-2027.md</code></a></p>
 </div><div class="en">
+<h2>Handbook website</h2>
+<ul>
+<li>Online (claude.ai): https://claude.ai/artifact/SyXxfAb2jmJcYF7aPN3p41</li>
+<li>Website (GitHub Pages): https://ebrahimimediapro.github.io/iph-videoreihe-2027/ – bilingual (DE/EN)</li>
+</ul>
 <h2>The idea in three sentences</h2>
 <p>Instead of <strong>one big image film</strong> that takes a year with nothing to show in between, we produce <strong>a short film (2–3 min) about one area of IPH every two months</strong>. Each episode also yields 3–4 social media clips, so IPH is visible <strong>every month</strong>. The sixth episode is the <strong>overall image film</strong>, made largely from the footage of episodes 1–5.</p>
 <h2>Why this approach?</h2>
@@ -5872,6 +5892,11 @@ Saeid</p></div><div class="pn"><a href="#anfrage-partner">← <span class="de">A
 <li>AMRC – Our story: https://www.amrc.group.shef.ac.uk/pages/our-story</li>
 <li>MTC – About us: https://the-mtc.org/about-us</li>
 </ul></div><div class="pn"><a href="#checkliste">← <span class="de">Checkliste Drehtag</span><span class="en">Shoot day checklist</span></a><a href="#aenderungen"><span class="de">Änderungen</span><span class="en">Changes</span> →</a></div></section><section class="page" id="aenderungen" hidden><p class="kick"><span class="de">Quellen</span><span class="en">Sources</span></p><h1><span class="de">Änderungen</span><span class="en">Changes</span></h1><div class="de"><p>Alle Änderungen an Plan und Handbuch. Änderungswünsche bitte an Saeid.</p>
+<h2>2026-12-01 – Website auf GitHub Pages, neues Design</h2>
+<ul>
+<li>Website öffentlich unter https://ebrahimimediapro.github.io/iph-videoreihe-2027/ (Datei: <code>docs/index.html</code>)</li>
+<li>Inhaltsverzeichnis links, reduziertes Design</li>
+</ul>
 <h2>2026-12-01 – Englische Fassung und Website</h2>
 <ul>
 <li>Englische Fassung aller Dateien unter <code>en/</code></li>
@@ -5885,6 +5910,11 @@ Saeid</p></div><div class="pn"><a href="#anfrage-partner">← <span class="de">A
 <li>Sechs Folgen (E01–E06) mit Konzept, Interviews, Shotlist, Status</li>
 <li>Vorlagen: Basisfragen, Einverständniserklärung, Anfrage-Mails, Freigabe, Checkliste Drehtag</li>
 </ul></div><div class="en"><p>All changes to the plan and handbook. Please send change requests to Saeid.</p>
+<h2>2026-12-01 – Website on GitHub Pages, new design</h2>
+<ul>
+<li>Website public at https://ebrahimimediapro.github.io/iph-videoreihe-2027/ (file: <code>docs/index.html</code>)</li>
+<li>Contents on the left, minimal design</li>
+</ul>
 <h2>2026-12-01 – English version and website</h2>
 <ul>
 <li>English version of all files added under <code>en/</code></li>
@@ -5899,7 +5929,7 @@ Saeid</p></div><div class="pn"><a href="#anfrage-partner">← <span class="de">A
 <li>Templates: core questions, consent form, request emails, approval, shoot day checklist</li>
 </ul></div><div class="pn"><a href="#quellen">← <span class="de">Quellen</span><span class="en">Sources</span></a></div></section>
 </main>
-<aside id="toc" aria-label="Inhalt / Contents"><a class="sl home" href="#home"><span class="de">Startseite</span><span class="en">Home</span></a><h3><span class="de">Überblick</span><span class="en">Overview</span></h3><a class="sl" href="#idee"><span class="de">Die Idee</span><span class="en">The idea</span></a><h3><span class="de">Strategie</span><span class="en">Strategy</span></h3><a class="sl" href="#ziel"><span class="de">Ziel und Botschaft</span><span class="en">Goal and message</span></a><a class="sl" href="#format"><span class="de">Formatvorlage</span><span class="en">Format template</span></a><a class="sl" href="#zeitplan"><span class="de">Zeitplan 2027</span><span class="en">Schedule 2027</span></a><a class="sl" href="#prozess"><span class="de">Produktionsprozess</span><span class="en">Production process</span></a><h3><span class="de">Recherche</span><span class="en">Research</span></h3><a class="sl" href="#staerken"><span class="de">Stärken des IPH</span><span class="en">IPH strengths</span></a><a class="sl" href="#personen"><span class="de">Personen</span><span class="en">People</span></a><a class="sl" href="#vergleich"><span class="de">Vergleichsinstitute</span><span class="en">Comparable institutes</span></a><a class="sl" href="#referenz"><span class="de">Referenzvideos</span><span class="en">Reference videos</span></a><h3><span class="de">Folgen</span><span class="en">Episodes</span></h3><details class="et" data-ep="e01"><summary><b>E01</b><span class="de">Produktionsautomatisierung</span><span class="en">Production automation</span></summary><a class="sl sub" href="#e01-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e01-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e01-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e01-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e02"><summary><b>E02</b><span class="de">KI &amp; Recht</span><span class="en">AI &amp; law</span></summary><a class="sl sub" href="#e02-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e02-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e02-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e02-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e03"><summary><b>E03</b><span class="de">Logistik &amp; Fabrikplanung</span><span class="en">Logistics &amp; factory planning</span></summary><a class="sl sub" href="#e03-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e03-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e03-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e03-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e04"><summary><b>E04</b><span class="de">Prozesstechnik &amp; innovative Fertigungsverfahren</span><span class="en">Process technology &amp; innovative manufacturing</span></summary><a class="sl sub" href="#e04-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e04-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e04-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e04-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e05"><summary><b>E05</b><span class="de">Menschen &amp; Kultur</span><span class="en">People &amp; culture</span></summary><a class="sl sub" href="#e05-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e05-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e05-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e05-status"><span class="de">Status</span><span class="en">Status</span></a></details><details class="et" data-ep="e06"><summary><b>E06</b><span class="de">IPH &amp; Industrie</span><span class="en">IPH &amp; industry</span></summary><a class="sl sub" href="#e06-konzept"><span class="de">Konzept</span><span class="en">Concept</span></a><a class="sl sub" href="#e06-interviews"><span class="de">Interviews</span><span class="en">Interviews</span></a><a class="sl sub" href="#e06-shotlist"><span class="de">Shotlist</span><span class="en">Shot list</span></a><a class="sl sub" href="#e06-status"><span class="de">Status</span><span class="en">Status</span></a></details><h3><span class="de">Vorlagen</span><span class="en">Templates</span></h3><a class="sl" href="#fragen"><span class="de">Basisfragen</span><span class="en">Core questions</span></a><a class="sl" href="#anfrage-abteilung"><span class="de">Anfrage an Abteilung</span><span class="en">Request to department</span></a><a class="sl" href="#anfrage-interview"><span class="de">Anfrage an Interviewte</span><span class="en">Request to interviewee</span></a><a class="sl" href="#anfrage-partner"><span class="de">Anfrage an Industriepartner</span><span class="en">Request to industry partner</span></a><a class="sl" href="#freigabe"><span class="de">Freigabe-Mail</span><span class="en">Approval email</span></a><a class="sl" href="#einverstaendnis"><span class="de">Einverständniserklärung</span><span class="en">Consent form</span></a><a class="sl" href="#checkliste"><span class="de">Checkliste Drehtag</span><span class="en">Shoot day checklist</span></a><h3><span class="de">Quellen</span><span class="en">Sources</span></h3><a class="sl" href="#quellen"><span class="de">Quellen</span><span class="en">Sources</span></a><a class="sl" href="#aenderungen"><span class="de">Änderungen</span><span class="en">Changes</span></a></aside>
+
 </div>
 <script>
 {
