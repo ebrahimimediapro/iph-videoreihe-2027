@@ -2,6 +2,10 @@
 
 Alle Änderungen an Plan und Handbuch. Änderungswünsche bitte an Saeid.
 
+## 2026-12-01 – Website auf GitHub Pages, neues Design
+- Website öffentlich unter https://ebrahimimediapro.github.io/iph-videoreihe-2027/ (Datei: `docs/index.html`)
+- Inhaltsverzeichnis links, reduziertes Design
+
 ## 2026-12-01 – Englische Fassung und Website
 - Englische Fassung aller Dateien unter `en/`
 - Handbuch-Website: zweisprachig (Deutsch/Englisch), Inhaltsverzeichnis rechts, kurze Startseite
